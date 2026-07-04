@@ -1,0 +1,30 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "ai-studio-6b70c362-a479-4ea0-8bb5-1686dcd422ee": {
+      ".read": "auth != null",
+      ".write": "auth != null",
+      "$collection": {
+        ".indexOn": ["fecha", "nombre"]
+      }
+    },
+
+    "ai-studio-74761c75-22b4-4132-8f2e-603bd6848191": {
+      ".read": "auth != null",
+      ".write": "auth != null",
+      "$collection": {
+        ".indexOn": ["fecha", "nombre"]
+      }
+    },
+
+    "ai-studio-bf7f468a-a141-43f6-bdcd-8c950ea8248a": {
+      ".read": "auth != null",
+      ".write": "auth != null",
+      "$collection": {
+        ".indexOn": ["fecha", "categoria"]
+      }
+    }
+  }
+}

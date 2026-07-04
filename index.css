@@ -1,0 +1,54 @@
+export function Card({ children, className = '', ...props }) {
+  return (
+    <div
+      className={`bg-surface border border-border-soft rounded-[var(--radius)] p-4 ${className}`}
+      {...props}
+    >
+      {children}
+    </div>
+  );
+}
+
+export function Eyebrow({ children, className = '' }) {
+  return (
+    <p className={`text-[11px] uppercase tracking-[0.5px] text-text-muted font-medium ${className}`}>
+      {children}
+    </p>
+  );
+}
+
+export function Badge({ tone = 'neutral', children }) {
+  const tones = {
+    positive: 'bg-positive/15 text-positive',
+    negative: 'bg-negative/15 text-negative',
+    neutral: 'bg-text-muted/15 text-text-secondary',
+    accent: 'bg-accent/15 text-accent',
+    warning: 'bg-warning/15 text-warning',
+  };
+  return (
+    <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium ${tones[tone]}`}>
+      {children}
+    </span>
+  );
+}
+
+export function SyncDot({ color = 'var(--color-accent)', size = 8 }) {
+  return (
+    <span
+      className="sync-dot inline-block rounded-full flex-shrink-0"
+      style={{ width: size, height: size, backgroundColor: color, color }}
+    />
+  );
+}
+
+export function SectionHeading({ eyebrow, title, action }) {
+  return (
+    <div className="flex items-center justify-between mb-4">
+      <div>
+        {eyebrow && <Eyebrow className="mb-1">{eyebrow}</Eyebrow>}
+        <h2 className="font-display font-semibold text-lg text-text-primary">{title}</h2>
+      </div>
+      {action}
+    </div>
+  );
+}
